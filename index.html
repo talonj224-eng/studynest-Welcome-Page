@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyNest — Student Learning Hub</title>
+<meta name="description" content="StudyNest: Your all-in-one student portal for grades, study tools, math, science, writing, research, coding, and more.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308001a'/%3E%3Cellipse cx='32' cy='42' rx='18' ry='18' fill='%230d2e4a'/%3E%3Cellipse cx='32' cy='27' rx='17' ry='15' fill='%230d2e4a'/%3E%3Cpath d='M14 17 Q11 7 16 11 Q16 7 19 14' fill='%2389cff0' stroke='%2389cff0' stroke-width='0.8'/%3E%3Cpath d='M50 17 Q53 7 48 11 Q48 7 45 14' fill='%2334d399' stroke='%2334d399' stroke-width='0.8'/%3E%3Ccircle cx='23' cy='27' r='8.5' fill='%23041a2e' stroke='%2389cff0' stroke-width='2.5'/%3E%3Ccircle cx='41' cy='27' r='8.5' fill='%23041a2e' stroke='%2334d399' stroke-width='2.5'/%3E%3Ccircle cx='23' cy='27' r='5' fill='%2389cff0'/%3E%3Ccircle cx='41' cy='27' r='5' fill='%2334d399'/%3E%3Ccircle cx='23' cy='27' r='2' fill='%23021420'/%3E%3Ccircle cx='41' cy='27' r='2' fill='%23021420'/%3E%3Ccircle cx='25' cy='24' r='1.8' fill='white' opacity='0.9'/%3E%3Ccircle cx='43' cy='24' r='1.8' fill='white' opacity='0.9'/%3E%3Cpath d='M29 34 L32 39 L35 34Z' fill='%23f59e0b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #08001a;
+  --navy2: #13002e;
+  --purple: #7c3aed;
+  --purple-lt: #a855f7;
+  --purple-pale: #f3e8ff;
+  --emerald: #10b981;
+  --emerald-lt: #d1fae5;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --sky: #0ea5e9;
+  --ink: #1a0533;
+  --muted: #6b7280;
+  --bg: #f8f4ff;
+  --white: #ffffff;
+  --border: #e9d5ff;
+  --r: 16px;
+  --sh: 0 4px 24px rgba(109,40,217,0.11);
+  --sh-lg: 0 12px 48px rgba(109,40,217,0.18);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* TEACHER COMING SOON BANNER */
+.teacher-banner {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 500;
+  background: linear-gradient(90deg, #1e0060 0%, #3d0080 50%, #1e0060 100%);
+  border-top: 1px solid rgba(167,139,250,0.3);
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  box-shadow: 0 -8px 40px rgba(30,0,96,0.45);
+}
+.teacher-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 28px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+.teacher-banner-badge {
+  background: rgba(196,181,253,0.15);
+  border: 1px solid rgba(196,181,253,0.3);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #c4b5fd;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.teacher-banner-text {
+  flex: 1;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.teacher-banner-text strong { color: #c4b5fd; }
+.teacher-banner-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.banner-btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #10b981);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 16px rgba(124,58,237,0.4);
+}
+.banner-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,58,237,0.5); }
+.banner-btn-secondary {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.banner-btn-secondary:hover { background: rgba(255,255,255,0.14); color: white; }
+.banner-close {
+  width: 44px;
+  background: rgba(0,0,0,0.2);
+  border: none;
+  border-left: 1px solid rgba(167,139,250,0.2);
+  color: rgba(255,255,255,0.35);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.banner-close:hover { color: white; background: rgba(255,255,255,0.08); }
+.teacher-banner.hidden { display: none; }
+
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: var(--navy2);
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 32px;
+  height: 60px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  display: flex; align-items:center; gap: 10px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  color: white;
+  text-decoration: none;
+}
+.nav-logo svg { width:36px; height:36px; }
+.nav-links { display:flex; gap:8px; align-items:center; }
+.nav-links a {
+  color: rgba(255,255,255,0.65);
+  text-decoration:none;
+  font-weight:700;
+  font-size:0.88rem;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.nav-links a:hover { color:white; background:rgba(255,255,255,0.1); }
+.nav-cta {
+  background: var(--purple) !important;
+  color: white !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 14px rgba(124,58,237,0.35);
+}
+.nav-cta:hover { background: var(--purple-lt) !important; transform:translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  padding: 100px 24px 100px;
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139,92,246,0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(16,185,129,0.09) 0%, transparent 60%),
+    var(--bg);
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(139,92,246,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,92,246,0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events:none;
+}
+.blob { position:absolute; border-radius:50%; pointer-events:none; }
+.blob-1 { width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,0.1),transparent 70%);top:-160px;right:-160px;animation:blobFloat 9s ease-in-out infinite alternate; }
+.blob-2 { width:350px;height:350px;background:radial-gradient(circle,rgba(16,185,129,0.08),transparent 70%);bottom:-100px;left:-100px;animation:blobFloat 12s ease-in-out infinite alternate-reverse; }
+.blob-3 { width:280px;height:280px;background:radial-gradient(circle,rgba(245,158,11,0.06),transparent 70%);top:30%;right:4%;animation:blobFloat 8s ease-in-out infinite alternate; }
+@keyframes blobFloat { from{transform:translate(0,0)scale(1)} to{transform:translate(32px,42px)scale(1.04)} }
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background: rgba(124,58,237,0.08);
+  border: 1.5px solid rgba(124,58,237,0.2);
+  border-radius: 99px;
+  padding: 6px 18px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--purple);
+  margin-bottom: 28px;
+  letter-spacing: 0.03em;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-badge-dot {
+  width:7px; height:7px; background:var(--emerald); border-radius:50%;
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+.hero h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 1.08;
+  color: var(--navy2);
+  margin-bottom: 22px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero h1 em { color: var(--purple); font-style:normal; }
+.hero h1 .green { color: var(--emerald); }
+
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  color: var(--muted);
+  max-width: 540px;
+  line-height: 1.75;
+  margin-bottom: 38px;
+  font-weight: 600;
+  animation: fadeUp 0.7s 0.18s ease both;
+}
+
+.hero-btns {
+  display:flex; gap:14px; flex-wrap:wrap; justify-content:center;
+  margin-bottom: 60px;
+  animation: fadeUp 0.7s 0.26s ease both;
+}
+.btn-primary {
+  background: var(--purple);
+  color: white;
+  border:none;
+  border-radius: 14px;
+  padding: 15px 34px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem; font-weight: 800;
+  cursor:pointer;
+  box-shadow: 0 6px 24px rgba(124,58,237,0.35);
+  transition: all 0.2s;
+  text-decoration:none;
+  display: inline-flex; align-items:center; gap:8px;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow: 0 10px 32px rgba(124,58,237,0.45); background: var(--purple-lt); }
+.btn-secondary {
+  background: white;
+  color: var(--purple);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 34px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem; font-weight: 800;
+  cursor:pointer;
+  transition: all 0.2s;
+  text-decoration:none;
+  display: inline-flex; align-items:center; gap:8px;
+}
+.btn-secondary:hover { border-color: var(--purple); transform:translateY(-2px); box-shadow: var(--sh); }
+
+/* MOCKUP */
+.hero-mockup {
+  width: min(880px, 93vw);
+  animation: fadeUp 0.9s 0.36s ease both;
+}
+.mockup-frame {
+  background: white;
+  border-radius: 20px;
+  box-shadow: var(--sh-lg), 0 0 0 1px rgba(139,92,246,0.1);
+  overflow:hidden;
+}
+.mockup-bar {
+  background: var(--navy2);
+  display:flex; align-items:center; gap:7px;
+  padding: 13px 18px;
+}
+.mockup-dot { width:12px; height:12px; border-radius:50%; }
+.mockup-dot:nth-child(1){ background:#ff5f57; }
+.mockup-dot:nth-child(2){ background:#ffbd2e; }
+.mockup-dot:nth-child(3){ background:#28ca41; }
+.mockup-url {
+  flex:1; background:rgba(255,255,255,0.08); border-radius:6px;
+  margin-left:12px; padding:4px 12px;
+  font-size:0.78rem; color:rgba(255,255,255,0.45); font-weight:600; font-family:monospace;
+}
+.mockup-inner { display:flex; min-height:210px; }
+.mockup-sidebar {
+  width:158px; min-width:158px;
+  background:#f9f6ff;
+  border-right:1px solid var(--border);
+  padding:14px 0;
+}
+.mock-nav-item {
+  display:flex; align-items:center; gap:9px;
+  padding:9px 14px;
+  font-size:0.76rem; font-weight:700;
+  color:var(--muted); cursor:pointer; transition:all 0.15s;
+}
+.mock-nav-item.active {
+  background:var(--purple-pale); color:var(--purple);
+  border-left:3px solid var(--purple);
+}
+.mock-nav-icon { font-size:0.95rem; }
+.mockup-content { flex:1; padding:18px; display:flex; flex-direction:column; gap:13px; background:var(--bg); }
+.mock-row { display:flex; gap:11px; }
+.mock-card {
+  flex:1; background:white; border-radius:12px;
+  padding:13px; box-shadow:0 2px 8px rgba(109,40,217,0.07);
+  border:1px solid var(--border);
+}
+.mock-card-title { font-size:0.68rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px; }
+.mock-card-val { font-size:1.45rem; font-weight:900; color:var(--purple); font-family:'Fredoka One',cursive; }
+.mock-card-sub { font-size:0.68rem; font-weight:700; color:var(--emerald); }
+.mock-app-row { display:flex; gap:9px; flex-wrap:wrap; }
+.mock-app {
+  width:50px; height:50px; border-radius:11px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.35rem; box-shadow:0 2px 8px rgba(0,0,0,0.07);
+}
+.mock-search {
+  background:white; border-radius:10px; border:1.5px solid var(--border);
+  padding:8px 14px; display:flex; align-items:center; gap:8px;
+  font-size:0.76rem; color:var(--muted); font-weight:600;
+}
+
+/* STATS */
+.stats {
+  background: var(--navy2);
+  padding: 44px 24px;
+  display:flex; justify-content:center;
+  flex-wrap:wrap;
+}
+.stat {
+  text-align:center; padding:18px 52px;
+  border-right:1px solid rgba(255,255,255,0.08);
+}
+.stat:last-child { border-right:none; }
+.stat-num { font-family:'Fredoka One',cursive; font-size:2.4rem; color:white; line-height:1; }
+.stat-num span { color: #a855f7; }
+.stat-label { font-size:0.82rem; color:rgba(255,255,255,0.42); font-weight:700; margin-top:5px; }
+
+/* FEATURES */
+.section-wrap { max-width:1100px; margin:0 auto; padding:84px 24px; }
+.section-label {
+  text-align:center;
+  font-size:0.72rem; font-weight:900;
+  text-transform:uppercase; letter-spacing:0.14em;
+  color: var(--purple); margin-bottom:12px;
+}
+.section-title {
+  text-align:center;
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.8rem, 4vw, 2.75rem);
+  color:var(--navy2); margin-bottom:14px;
+}
+.section-sub {
+  text-align:center;
+  font-size:0.98rem; color:var(--muted); font-weight:600;
+  max-width:500px; margin:0 auto 54px; line-height:1.75;
+}
+
+.features-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:18px;
+}
+.feature-card {
+  background:white; border-radius:var(--r); padding:28px 26px;
+  border:1.5px solid var(--border); box-shadow:var(--sh);
+  transition:all 0.25s; position:relative; overflow:hidden;
+}
+.feature-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  border-radius:var(--r) var(--r) 0 0;
+}
+.feature-card.c-purple::before { background:linear-gradient(90deg,#7c3aed,#a855f7); }
+.feature-card.c-green::before  { background:linear-gradient(90deg,#10b981,#34d399); }
+.feature-card.c-amber::before  { background:linear-gradient(90deg,#f59e0b,#fbbf24); }
+.feature-card.c-rose::before   { background:linear-gradient(90deg,#f43f5e,#fb7185); }
+.feature-card.c-sky::before    { background:linear-gradient(90deg,#0ea5e9,#38bdf8); }
+.feature-card.c-grape::before  { background:linear-gradient(90deg,#9333ea,#c084fc); }
+.feature-card:hover { transform:translateY(-4px); box-shadow:var(--sh-lg); }
+
+.feature-icon {
+  width:50px; height:50px; border-radius:13px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.45rem; margin-bottom:15px;
+}
+.c-purple .feature-icon { background:#f3e8ff; }
+.c-green  .feature-icon { background:#d1fae5; }
+.c-amber  .feature-icon { background:#fef3c7; }
+.c-rose   .feature-icon { background:#ffe4e6; }
+.c-sky    .feature-icon { background:#e0f2fe; }
+.c-grape  .feature-icon { background:#fae8ff; }
+
+.feature-title { font-weight:800; font-size:1rem; color:var(--navy2); margin-bottom:8px; }
+.feature-desc  { font-size:0.86rem; color:var(--muted); line-height:1.68; font-weight:600; }
+.feature-tag {
+  display:inline-block; margin-top:14px;
+  border-radius:99px; padding:3px 11px;
+  font-size:0.7rem; font-weight:800;
+}
+.c-purple .feature-tag { background:#f3e8ff; color:#7c3aed; }
+.c-green  .feature-tag { background:#d1fae5; color:#059669; }
+.c-amber  .feature-tag { background:#fef3c7; color:#92400e; }
+.c-rose   .feature-tag { background:#ffe4e6; color:#be123c; }
+.c-sky    .feature-tag { background:#e0f2fe; color:#0369a1; }
+.c-grape  .feature-tag { background:#fae8ff; color:#7e22ce; }
+
+/* HOW IT WORKS */
+.how {
+  background:var(--navy2); padding:84px 24px;
+  position:relative; overflow:hidden;
+}
+.how::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(139,92,246,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,92,246,0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.how .section-title { color:white; }
+.how .section-sub   { color:rgba(255,255,255,0.42); }
+.how .section-label { color:#a78bfa; }
+
+.steps {
+  display:flex; justify-content:center; flex-wrap:wrap;
+  max-width:960px; margin:0 auto; position:relative; gap:0;
+}
+.steps::before {
+  content:''; position:absolute; top:36px; left:10%; right:10%;
+  height:2px;
+  background:linear-gradient(90deg, var(--purple), var(--purple-lt), var(--emerald));
+  border-radius:99px;
+}
+.step {
+  flex:1; min-width:180px; max-width:220px;
+  text-align:center; padding:18px 14px; position:relative;
+}
+.step-num {
+  width:72px; height:72px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Fredoka One',cursive; font-size:1.55rem; color:white;
+  margin:0 auto 16px; border:3px solid rgba(255,255,255,0.12);
+  position:relative; z-index:1;
+}
+.step:nth-child(1) .step-num { background:var(--purple); box-shadow:0 0 0 7px rgba(124,58,237,0.18); }
+.step:nth-child(2) .step-num { background:#8b5cf6; box-shadow:0 0 0 7px rgba(139,92,246,0.18); }
+.step:nth-child(3) .step-num { background:var(--emerald); box-shadow:0 0 0 7px rgba(16,185,129,0.18); }
+.step:nth-child(4) .step-num { background:var(--amber); box-shadow:0 0 0 7px rgba(245,158,11,0.18); }
+.step-title { font-weight:800; color:white; font-size:0.93rem; margin-bottom:6px; }
+.step-desc  { font-size:0.8rem; color:rgba(255,255,255,0.44); line-height:1.65; font-weight:600; }
+
+/* APPS */
+.apps-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(100px, 1fr));
+  gap:14px; margin-top:44px;
+}
+.app-tile {
+  background:white; border:1.5px solid var(--border); border-radius:14px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:18px 10px; gap:9px; box-shadow:var(--sh);
+  transition:all 0.2s; cursor:pointer; text-align:center;
+}
+.app-tile:hover { transform:translateY(-4px) scale(1.04); box-shadow:var(--sh-lg); border-color:var(--purple); }
+.app-tile-icon {
+  width:50px; height:50px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center; font-size:1.55rem;
+}
+.app-tile-name { font-size:0.7rem; font-weight:800; color:var(--ink); }
+.app-tile-sub  { font-size:0.62rem; color:var(--muted); font-weight:600; }
+
+/* REVIEWS */
+.reviews {
+  background:linear-gradient(135deg, #f0e9ff 0%, #e0f2fe 100%);
+  padding:84px 24px;
+}
+.reviews-grid {
+  max-width:1060px; margin:50px auto 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:18px;
+}
+.review-card {
+  background:white; border-radius:var(--r); padding:28px;
+  border:1.5px solid rgba(139,92,246,0.1);
+  box-shadow:var(--sh); position:relative;
+}
+.review-quote {
+  font-size:3rem; color:#ede9fe;
+  font-family:'Fredoka One',cursive; line-height:1;
+  position:absolute; top:14px; right:18px;
+}
+.review-stars { display:flex; gap:3px; margin-bottom:12px; }
+.star { color:var(--amber); font-size:0.9rem; }
+.review-text {
+  font-size:0.88rem; color:var(--ink);
+  line-height:1.72; font-weight:600; margin-bottom:18px;
+}
+.reviewer { display:flex; align-items:center; gap:12px; }
+.reviewer-avatar {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; font-weight:900; color:white; flex-shrink:0;
+  font-family:'Fredoka One',cursive;
+}
+.reviewer-name { font-weight:800; font-size:0.86rem; color:var(--navy2); }
+.reviewer-role { font-size:0.74rem; color:var(--muted); font-weight:600; }
+
+/* PURPOSE */
+.purpose {
+  max-width:880px; margin:0 auto; padding:84px 24px;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+}
+.purpose-title {
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.8rem, 4vw, 2.45rem);
+  color:var(--navy2); margin-bottom:18px;
+}
+.purpose-title em { color:var(--purple); font-style:normal; }
+.purpose-text {
+  font-size:0.98rem; color:var(--muted); line-height:1.82;
+  font-weight:600; max-width:640px;
+}
+.purpose-pillars {
+  display:flex; gap:14px; flex-wrap:wrap;
+  justify-content:center; margin-top:40px;
+}
+.pillar {
+  background:white; border:1.5px solid var(--border);
+  border-radius:14px; padding:20px 24px;
+  box-shadow:var(--sh); min-width:170px; text-align:center;
+  transition: all 0.2s;
+}
+.pillar:hover { transform:translateY(-3px); box-shadow:var(--sh-lg); }
+.pillar-icon { font-size:1.8rem; margin-bottom:8px; }
+.pillar-name { font-weight:800; color:var(--navy2); font-size:0.9rem; }
+.pillar-desc { font-size:0.76rem; color:var(--muted); font-weight:600; margin-top:4px; }
+
+/* CTA */
+.cta {
+  background:var(--navy2);
+  padding:84px 24px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.cta::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%, rgba(139,92,246,0.18) 0%, transparent 70%);
+}
+.cta-title {
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(2rem, 5vw, 3.4rem);
+  color:white; margin-bottom:16px; position:relative;
+}
+.cta-sub { color:rgba(255,255,255,0.48); font-size:1rem; font-weight:600; margin-bottom:36px; position:relative; }
+.cta .btn-primary { font-size:1.05rem; padding:16px 40px; position:relative; }
+
+/* FOOTER */
+footer {
+  background:#040010;
+  padding:36px 24px;
+  text-align:center;
+  color:rgba(255,255,255,0.28);
+  font-size:0.8rem; font-weight:600;
+  margin-bottom: 60px; /* leave space for teacher banner */
+}
+footer a { color:rgba(255,255,255,0.45); text-decoration:none; }
+footer a:hover { color:white; }
+.footer-logo {
+  font-family:'Fredoka One',cursive;
+  font-size:1.25rem; color:white;
+  display:flex; align-items:center; gap:8px;
+  justify-content:center; margin-bottom:10px;
+}
+
+/* TEACHER SECTION in welcome page */
+.teacher-teaser {
+  background:linear-gradient(135deg, #1e0060 0%, #3d0080 55%, #1a005a 100%);
+  padding:84px 24px;
+  position:relative; overflow:hidden;
+}
+.teacher-teaser::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(167,139,250,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167,139,250,0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.teacher-teaser-inner {
+  max-width: 1100px; margin:0 auto;
+  display:flex; gap:56px; align-items:center;
+  position:relative; z-index:1;
+  flex-wrap:wrap;
+}
+.teacher-teaser-copy { flex:1; min-width:280px; }
+.teacher-label {
+  font-size:0.68rem; font-weight:900; text-transform:uppercase; letter-spacing:0.15em;
+  color:#a78bfa; margin-bottom:14px;
+  display:flex; align-items:center; gap:8px;
+}
+.teacher-label::before { content:''; width:16px; height:1.5px; background:#a78bfa; border-radius:2px; }
+.teacher-teaser h2 {
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.8rem, 3.5vw, 2.8rem);
+  color:white; margin-bottom:18px; line-height:1.1;
+}
+.teacher-teaser h2 em { font-style:normal; color:#c4b5fd; }
+.teacher-teaser p {
+  font-size:0.96rem; color:rgba(255,255,255,0.52);
+  line-height:1.78; font-weight:600; max-width:480px;
+  margin-bottom:28px;
+}
+.teacher-coming-pill {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(196,181,253,0.1); border:1px solid rgba(196,181,253,0.25);
+  border-radius:99px; padding:8px 18px;
+  font-size:0.78rem; font-weight:800; color:#c4b5fd;
+  margin-bottom:24px;
+}
+.pill-dot {
+  width:8px; height:8px; border-radius:50%;
+  background:#a78bfa; animation:pulse 1.8s infinite;
+}
+.teacher-btns { display:flex; gap:10px; flex-wrap:wrap; }
+.teacher-btn-main {
+  background:linear-gradient(135deg, #7c3aed, #10b981);
+  color:white; border:none; border-radius:12px; padding:12px 26px;
+  font-family:'Nunito',sans-serif; font-size:0.9rem; font-weight:800;
+  cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  box-shadow:0 4px 18px rgba(124,58,237,0.4); transition:all 0.2s;
+}
+.teacher-btn-main:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(124,58,237,0.5); }
+.teacher-btn-ghost {
+  color:rgba(196,181,253,0.75); background:rgba(255,255,255,0.06);
+  border:1px solid rgba(196,181,253,0.2); border-radius:12px; padding:12px 20px;
+  font-family:'Nunito',sans-serif; font-size:0.9rem; font-weight:700;
+  cursor:pointer; text-decoration:none; transition:all 0.2s;
+}
+.teacher-btn-ghost:hover { color:#c4b5fd; background:rgba(255,255,255,0.1); border-color:rgba(196,181,253,0.4); }
+
+/* Teacher features preview */
+.teacher-features { flex:1; min-width:280px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.t-feat {
+  background:rgba(255,255,255,0.05); border:1px solid rgba(167,139,250,0.18);
+  border-radius:14px; padding:16px;
+  transition:all 0.2s;
+}
+.t-feat:hover { background:rgba(255,255,255,0.09); border-color:rgba(167,139,250,0.35); transform:translateY(-2px); }
+.t-feat-icon { font-size:1.3rem; margin-bottom:8px; }
+.t-feat-name { font-size:0.8rem; font-weight:800; color:rgba(255,255,255,0.88); margin-bottom:4px; }
+.t-feat-desc { font-size:0.7rem; color:rgba(255,255,255,0.38); font-weight:600; line-height:1.5; }
+.t-feat-tag {
+  display:inline-block; margin-top:8px;
+  background:rgba(196,181,253,0.12); border:1px solid rgba(196,181,253,0.2);
+  border-radius:99px; padding:2px 9px;
+  font-size:0.6rem; font-weight:800; color:#a78bfa;
+  text-transform:uppercase; letter-spacing:0.08em;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(26px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal {
+  opacity:0; transform:translateY(28px);
+  transition:opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ACCESSIBILITY TOOLBAR */
+.a11y-trigger {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999;
+  background: var(--purple);
+  color: white;
+  border: none;
+  border-radius: 0 12px 12px 0;
+  padding: 14px 10px;
+  cursor: pointer;
+  box-shadow: 4px 0 20px rgba(124,58,237,0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+}
+.a11y-trigger:hover { background: var(--purple-lt); padding-right: 14px; }
+.a11y-trigger-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.a11y-panel {
+  position: fixed;
+  left: -340px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9998;
+  width: 320px;
+  background: white;
+  border-radius: 0 20px 20px 0;
+  box-shadow: 8px 0 48px rgba(0,0,0,0.18), 0 0 0 1px rgba(124,58,237,0.1);
+  transition: left 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding-bottom: 16px;
+}
+.a11y-panel.open { left: 0; }
+.a11y-panel-header {
+  background: linear-gradient(135deg, var(--purple), #9333ea);
+  padding: 18px 20px 16px;
+  border-radius: 0 20px 0 0;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.a11y-panel-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.a11y-panel-credit {
+  font-size: 0.62rem;
+  font-weight: 700;
+  opacity: 0.65;
+  margin-top: 2px;
+  letter-spacing: 0.03em;
+}
+.a11y-close {
+  background: rgba(255,255,255,0.18);
+  border: none;
+  color: white;
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.a11y-close:hover { background: rgba(255,255,255,0.3); }
+
+.a11y-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: #faf8ff;
+}
+.a11y-tab {
+  flex: 1;
+  padding: 11px 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: 'Nunito', sans-serif;
+  border-bottom: 2px solid transparent;
+}
+.a11y-tab.active { color: var(--purple); border-bottom-color: var(--purple); background: white; }
+.a11y-tab:hover:not(.active) { color: var(--ink); background: rgba(124,58,237,0.04); }
+
+.a11y-tab-content { display: none; padding: 16px 18px; }
+.a11y-tab-content.active { display: block; }
+
+.a11y-tool {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  margin-bottom: 10px;
+  background: #fdfbff;
+  transition: all 0.18s;
+}
+.a11y-tool:hover { border-color: var(--purple); background: var(--purple-pale); }
+.a11y-tool-info { display: flex; align-items: center; gap: 11px; }
+.a11y-tool-icon {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--purple-pale);
+  flex-shrink: 0;
+}
+.a11y-tool-name { font-weight: 800; font-size: 0.84rem; color: var(--navy2); }
+.a11y-tool-desc { font-size: 0.7rem; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+/* Toggle switch */
+.a11y-toggle {
+  position: relative;
+  width: 42px; height: 24px;
+  flex-shrink: 0;
+}
+.a11y-toggle input { opacity: 0; width: 0; height: 0; }
+.a11y-toggle-slider {
+  position: absolute; inset: 0;
+  background: #e5e7eb;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.a11y-toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  left: 3px; top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+.a11y-toggle input:checked + .a11y-toggle-slider { background: var(--purple); }
+.a11y-toggle input:checked + .a11y-toggle-slider::before { transform: translateX(18px); }
+
+/* Size stepper */
+.a11y-stepper {
+  display: flex; align-items: center; gap: 6px;
+}
+.a11y-step-btn {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: white;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--purple);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  font-family: 'Nunito', sans-serif;
+}
+.a11y-step-btn:hover { background: var(--purple); color: white; border-color: var(--purple); }
+.a11y-step-val {
+  font-weight: 800; font-size: 0.82rem; color: var(--navy2);
+  min-width: 32px; text-align: center;
+}
+
+/* Report form */
+.a11y-report-intro {
+  font-size: 0.8rem; color: var(--muted); font-weight: 600;
+  line-height: 1.6; margin-bottom: 14px;
+}
+.a11y-field { margin-bottom: 12px; }
+.a11y-field label {
+  display: block;
+  font-size: 0.74rem; font-weight: 800; color: var(--navy2);
+  margin-bottom: 5px;
+}
+.a11y-field input, .a11y-field textarea, .a11y-field select {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: white;
+  transition: border-color 0.18s;
+  outline: none;
+  resize: vertical;
+}
+.a11y-field input:focus, .a11y-field textarea:focus, .a11y-field select:focus {
+  border-color: var(--purple);
+}
+.a11y-submit {
+  width: 100%;
+  background: var(--purple);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+.a11y-submit:hover { background: var(--purple-lt); transform: translateY(-1px); }
+.a11y-success {
+  text-align: center; padding: 20px 10px;
+  display: none;
+}
+.a11y-success-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.a11y-success-msg { font-weight: 800; color: var(--navy2); font-size: 0.9rem; }
+.a11y-success-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+
+.a11y-reset {
+  display: block; width: 100%; margin-top: 14px;
+  background: none; border: 1.5px solid var(--border);
+  border-radius: 9px; padding: 9px;
+  font-family: 'Nunito', sans-serif; font-size: 0.78rem; font-weight: 700;
+  color: var(--muted); cursor: pointer; transition: all 0.18s;
+  text-align: center;
+}
+.a11y-reset:hover { border-color: var(--rose); color: var(--rose); }
+
+/* THEME SWATCHES */
+.theme-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 16px 18px;
+}
+.theme-swatch {
+  border-radius: 12px;
+  padding: 12px 10px 10px;
+  cursor: pointer;
+  border: 2.5px solid transparent;
+  transition: all 0.18s;
+  text-align: center;
+  position: relative;
+}
+.theme-swatch:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+.theme-swatch.selected { border-color: white; box-shadow: 0 0 0 3px var(--purple), 0 6px 18px rgba(0,0,0,0.15); }
+.theme-swatch-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+.theme-swatch-dot { width: 12px; height: 12px; border-radius: 50%; }
+.theme-swatch-name {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.theme-check {
+  position: absolute;
+  top: 6px; right: 8px;
+  font-size: 0.75rem;
+  display: none;
+}
+.theme-swatch.selected .theme-check { display: block; }
+
+/* Theme definitions applied to :root via JS */
+/* Active accessibility states */
+body.a11y-big-text { font-size: 112% !important; }
+body.a11y-bigger-text { font-size: 125% !important; }
+body.a11y-biggest-text { font-size: 140% !important; }
+body.a11y-high-contrast { filter: contrast(1.5) !important; }
+body.a11y-invert { filter: invert(1) hue-rotate(180deg) !important; }
+body.a11y-dyslexia * { font-family: 'OpenDyslexic', 'Comic Sans MS', cursive !important; letter-spacing: 0.05em !important; }
+body.a11y-no-anim *, body.a11y-no-anim *::before, body.a11y-no-anim *::after {
+  animation: none !important; transition: none !important;
+}
+body.a11y-links a { text-decoration: underline !important; font-weight: 900 !important; }
+
+@media(max-width:640px){
+  nav { padding:0 14px; }
+  .nav-links a:not(.nav-cta) { display:none; }
+  .stat { padding:14px 20px; border-right:none; border-bottom:1px solid rgba(255,255,255,0.08); }
+  .mockup-sidebar { display:none; }
+  .steps::before { display:none; }
+  .teacher-banner-inner { gap:10px; }
+  .teacher-banner-actions .banner-btn-secondary { display:none; }
+  footer { margin-bottom:80px; }
+  .a11y-trigger { top: auto; bottom: 100px; transform: none; }
+  .a11y-panel { top: auto; bottom: 0; transform: none; max-height: 80vh; border-radius: 0 20px 0 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- TEACHER BANNER -->
+<div class="teacher-banner" id="teacherBanner">
+  <div class="teacher-banner-inner">
+    <span class="teacher-banner-badge">Coming 2026</span>
+    <div class="teacher-banner-text">
+      <strong>StudyNest for Teachers</strong> is on the way — a fully rebuilt educator platform with lesson planning, grade books, parent communication, and classroom tools built from scratch to be 10x better.
+    </div>
+    <div class="teacher-banner-actions">
+      <a href="#teacher" class="banner-btn-primary">See What's Coming</a>
+      <button class="banner-btn-secondary" onclick="document.getElementById('teacherBanner').classList.add('hidden')">Dismiss</button>
+    </div>
+  </div>
+  <button class="banner-close" onclick="document.getElementById('teacherBanner').classList.add('hidden')" aria-label="Close">&times;</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" rx="14" fill="#08001a"/>
+      <ellipse cx="32" cy="42" rx="18" ry="18" fill="#0d2e4a"/>
+      <ellipse cx="32" cy="27" rx="17" ry="15" fill="#0d2e4a"/>
+      <path d="M14 17 Q11 7 16 11 Q16 7 19 14" fill="#89cff0"/>
+      <path d="M50 17 Q53 7 48 11 Q48 4 45 14" fill="#34d399"/>
+      <circle cx="23" cy="27" r="8.5" fill="#041a2e" stroke="#89cff0" stroke-width="2.5"/>
+      <circle cx="41" cy="27" r="8.5" fill="#041a2e" stroke="#34d399" stroke-width="2.5"/>
+      <circle cx="23" cy="27" r="5" fill="#89cff0"/>
+      <circle cx="41" cy="27" r="5" fill="#34d399"/>
+      <circle cx="23" cy="27" r="2" fill="#021420"/>
+      <circle cx="41" cy="27" r="2" fill="#021420"/>
+      <circle cx="25" cy="24" r="1.8" fill="white" opacity="0.9"/>
+      <circle cx="43" cy="24" r="1.8" fill="white" opacity="0.9"/>
+      <path d="M29 34 L32 39 L35 34Z" fill="#f59e0b"/>
+    </svg>
+    StudyNest
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#apps">Tools</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#teacher">For Teachers</a>
+    <a href="https://studynest.talonj224.workers.dev/" class="nav-cta">Open App</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    Your all-in-one student hub — live now
+  </div>
+
+  <h1>Learn Smarter.<br><em>Study Better.</em><br><span class="green">Nest Higher.</span></h1>
+
+  <p class="hero-sub">
+    StudyNest brings together all your school apps, study tools, grades, and resources into one clean, organized hub — so you can focus on what matters: learning.
+  </p>
+
+  <div class="hero-btns">
+    <a href="https://studynest.talonj224.workers.dev/" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5,3 19,12 5,21"/></svg>
+      Launch StudyNest
+    </a>
+    <a href="#features" class="btn-secondary">
+      See Features
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-mockup">
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <div class="mockup-dot"></div>
+        <div class="mockup-dot"></div>
+        <div class="mockup-dot"></div>
+        <div class="mockup-url">studynest.app/portal</div>
+      </div>
+      <div class="mockup-inner">
+        <div class="mockup-sidebar">
+          <div class="mock-nav-item active"><span class="mock-nav-icon">&#9632;</span> Dashboard</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon">&#9632;</span> Library</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon">&#9632;</span> Math Tools</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon">&#9632;</span> Writing</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon">&#9632;</span> Science</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon">&#9632;</span> Coding</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon">&#9632;</span> Grades</div>
+        </div>
+        <div class="mockup-content">
+          <div class="mock-search">Search tools, subjects, resources...</div>
+          <div class="mock-row">
+            <div class="mock-card">
+              <div class="mock-card-title">GPA</div>
+              <div class="mock-card-val">3.8</div>
+              <div class="mock-card-sub">+0.2 this semester</div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-card-title">Due This Week</div>
+              <div class="mock-card-val">4</div>
+              <div class="mock-card-sub">assignments pending</div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-card-title">XP Earned</div>
+              <div class="mock-card-val">820</div>
+              <div class="mock-card-sub">Level 6 Scholar</div>
+            </div>
+          </div>
+          <div class="mock-card">
+            <div class="mock-card-title" style="margin-bottom:10px;">Quick Access</div>
+            <div class="mock-app-row">
+              <div class="mock-app" style="background:#e0f2fe; font-size:1.2rem;">M</div>
+              <div class="mock-app" style="background:#fef3c7; font-size:1.2rem;">W</div>
+              <div class="mock-app" style="background:#d1fae5; font-size:1.2rem;">S</div>
+              <div class="mock-app" style="background:#ffe4e6; font-size:1.2rem;">R</div>
+              <div class="mock-app" style="background:#fae8ff; font-size:1.2rem;">C</div>
+              <div class="mock-app" style="background:#e0e7ff; font-size:1.2rem;">G</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">50<span>+</span></div>
+    <div class="stat-label">Learning Tools</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">8<span> Subjects</span></div>
+    <div class="stat-label">Covered End-to-End</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">1<span> Place</span></div>
+    <div class="stat-label">For Everything School</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100<span>%</span></div>
+    <div class="stat-label">Free for Students</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section-wrap" id="features">
+  <div class="section-label">What's Inside</div>
+  <h2 class="section-title reveal">Everything You Need to Succeed</h2>
+  <p class="section-sub reveal">StudyNest is packed with tools built for real students — from homework helpers to grade trackers, all in one clean dashboard.</p>
+
+  <div class="features-grid">
+    <div class="feature-card c-green reveal">
+      <div class="feature-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </div>
+      <div class="feature-title">App Library</div>
+      <div class="feature-desc">Access all your district tools and learning apps in one place — Clever-style. No more hunting through a dozen different tabs.</div>
+      <span class="feature-tag">Live Now</span>
+    </div>
+
+    <div class="feature-card c-amber reveal">
+      <div class="feature-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="feature-title">Math Tools</div>
+      <div class="feature-desc">Calculator, equation solver, graphing tools, unit converter, and step-by-step problem guidance built right in.</div>
+      <span class="feature-tag">Live Now</span>
+    </div>
+
+    <div class="feature-card c-sky reveal">
+      <div class="feature-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      </div>
+      <div class="feature-title">Science Explorer</div>
+      <div class="feature-desc">Periodic table, anatomy diagrams, physics formulas, and interactive simulations for biology, chemistry, and physics.</div>
+      <span class="feature-tag">Coming Soon</span>
+    </div>
+
+    <div class="feature-card c-grape reveal">
+      <div class="feature-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="feature-title">Code Studio</div>
+      <div class="feature-desc">Run Python, JavaScript, HTML and CSS right in the browser. Learn real coding skills with tutorials and a live sandbox.</div>
+      <span class="feature-tag">Live Now</span>
+    </div>
+
+    <div class="feature-card c-green reveal">
+      <div class="feature-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="feature-title">XP and Badges</div>
+      <div class="feature-desc">Earn experience points, level up your Scholar rank, and collect badges for hitting goals. Learning that actually feels rewarding.</div>
+      <span class="feature-tag">Coming Soon</span>
+    </div>
+
+    <div class="feature-card c-amber reveal">
+      <div class="feature-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+      </div>
+      <div class="feature-title">Mobile Ready</div>
+      <div class="feature-desc">Full mobile experience with swipe gestures, a bottom nav bar, and a layout that works beautifully on any phone or tablet.</div>
+      <span class="feature-tag">Live Now</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title reveal">Up and running in minutes</h2>
+  <p class="section-sub reveal">StudyNest is designed so you can jump right in — no complicated setup, no accounts to create.</p>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-title">Open StudyNest</div>
+      <div class="step-desc">Just click the link. No download or install. Works instantly in any browser.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-title">Pick Your Tools</div>
+      <div class="step-desc">Browse math, writing, science, coding, or your district app library from the dashboard.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-title">Get to Work</div>
+      <div class="step-desc">Use built-in tools, access your apps, and track your grades — all in one spot.</div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPS -->
+<section class="section-wrap" id="apps">
+  <div class="section-label">Tool Access</div>
+  <h2 class="section-title reveal">All Your School Tools, One Place</h2>
+  <p class="section-sub reveal">StudyNest works like a Clever-style portal — connecting you to every tool your district uses, organized and always one click away.</p>
+  <div class="apps-grid">
+    <div class="app-tile reveal">
+      <div class="app-tile-icon" style="background:#e0f2fe; color:#0369a1; font-weight:900; font-size:1.1rem; font-family:'Fredoka One',cursive;">M</div>
+      <div class="app-tile-name">Math Hub</div>
+      <div class="app-tile-sub">Built-in</div>
+    </div>
+    <div class="app-tile reveal">
+      <div class="app-tile-icon" style="background:#fef3c7; color:#92400e; font-weight:900; font-size:1.1rem; font-family:'Fredoka One',cursive;">W</div>
+      <div class="app-tile-name">Writing</div>
+      <div class="app-tile-sub">Built-in</div>
+    </div>
+    <div class="app-tile reveal">
+      <div class="app-tile-icon" style="background:#d1fae5; color:#065f46; font-weight:900; font-size:1.1rem; font-family:'Fredoka One',cursive;">Sc</div>
+      <div class="app-tile-name">Science</div>
+      <div class="app-tile-sub">Built-in</div>
+    </div>
+    <div class="app-tile reveal">
+      <div class="app-tile-icon" style="background:#fae8ff; color:#7e22ce; font-weight:900; font-size:1.1rem; font-family:'Fredoka One',cursive;">&lt;/&gt;</div>
+      <div class="app-tile-name">Code Studio</div>
+      <div class="app-tile-sub">Built-in</div>
+    </div>
+    <div class="app-tile reveal">
+      <div class="app-tile-icon" style="background:#ffe4e6; color:#be123c; font-weight:900; font-size:1.1rem; font-family:'Fredoka One',cursive;">SS</div>
+      <div class="app-tile-name">Social Studies</div>
+      <div class="app-tile-sub">Built-in</div>
+    </div>
+    <div class="app-tile reveal">
+      <div class="app-tile-icon" style="background:#e0e7ff; color:#3730a3; font-weight:900; font-size:1.1rem; font-family:'Fredoka One',cursive;">R</div>
+      <div class="app-tile-name">Research</div>
+      <div class="app-tile-sub">Built-in</div>
+    </div>
+    <div class="app-tile reveal">
+      <div class="app-tile-icon" style="background:#fef9c3; color:#713f12; font-weight:900; font-size:1.1rem; font-family:'Fredoka One',cursive;">H</div>
+      <div class="app-tile-name">Health</div>
+      <div class="app-tile-sub">Built-in</div>
+    </div>
+    <div class="app-tile reveal">
+      <div class="app-tile-icon" style="background:#f0fdf4; color:#14532d; font-weight:900; font-size:1.1rem; font-family:'Fredoka One',cursive;">WL</div>
+      <div class="app-tile-name">World Lang.</div>
+      <div class="app-tile-sub">Built-in</div>
+    </div>
+    <div class="app-tile reveal">
+      <div class="app-tile-icon" style="background:#ede9fe; color:#4c1d95; font-weight:900; font-size:1.1rem; font-family:'Fredoka One',cursive;">GR</div>
+      <div class="app-tile-name">Grades</div>
+      <div class="app-tile-sub">Built-in</div>
+    </div>
+    <div class="app-tile reveal" style="border-style:dashed; opacity:0.6;">
+      <div class="app-tile-icon" style="background:#f3f4f6; color:#6b7280; font-weight:900; font-size:1.4rem;">+</div>
+      <div class="app-tile-name">Your Apps</div>
+      <div class="app-tile-sub">Coming Soon</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-label">What Students Say</div>
+  <h2 class="section-title reveal">Real Students, Real Results</h2>
+  <p class="section-sub reveal">Students use StudyNest to stay organized, study smarter, and actually feel good about school.</p>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+      <p class="review-text">I used to have 12 different tabs open just for school. StudyNest fixed that. Now everything is in one place and I actually know where my assignments are.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#7c3aed;">J</div>
+        <div>
+          <div class="reviewer-name">Jaylen M.</div>
+          <div class="reviewer-role">10th Grade — North High School</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+      <p class="review-text">The math tools are incredible. The step-by-step solver explains the why, not just the answer. My grade went from a C+ to a B+ in one month.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#10b981;">S</div>
+        <div>
+          <div class="reviewer-name">Sofia R.</div>
+          <div class="reviewer-role">8th Grade — Super Duper Elementary</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+      <p class="review-text">Dark mode alone makes it my favorite. But the writing tools helped me finish my history essay in half the time. The citation generator is a lifesaver.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#f43f5e;">A</div>
+        <div>
+          <div class="reviewer-name">Amir T.</div>
+          <div class="reviewer-role">11th Grade — Meadowlark District</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+      <p class="review-text">I love that my teacher pages and district resources are all linked up. It feels like Clever but way more useful because of the built-in study tools.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#f59e0b;">P</div>
+        <div>
+          <div class="reviewer-name">Priya K.</div>
+          <div class="reviewer-role">9th Grade — North High School 1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+      <p class="review-text">The code studio is the coolest thing I have ever seen in a school app. I wrote my first Python program during study hall. My teacher was shocked.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#0ea5e9;">D</div>
+        <div>
+          <div class="reviewer-name">DeShawn L.</div>
+          <div class="reviewer-role">7th Grade — Benchmark Education</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+      <p class="review-text">It is honestly fun to use. I actually look forward to opening it. The XP system makes studying feel rewarding. My GPA is up 0.4 points this quarter.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#9333ea;">M</div>
+        <div>
+          <div class="reviewer-name">Maya W.</div>
+          <div class="reviewer-role">10th Grade — Discovery Education</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PURPOSE -->
+<section class="purpose" id="about">
+  <div class="section-label">Our Mission</div>
+  <h2 class="purpose-title reveal">Built for <em>students</em>, by someone who gets it.</h2>
+  <p class="purpose-text reveal">
+    School is hard enough without juggling a dozen different websites, apps, and login pages. StudyNest was built to solve exactly that — bringing your whole school life into one clean, friendly space so you can spend less time switching tabs and more time actually learning.<br><br>
+    Whether you need a calculator, your district apps, a citation generator, or just want to write some code after school — StudyNest has it all. And it is built to feel good to use.
+  </p>
+  <div class="purpose-pillars">
+    <div class="pillar reveal">
+      <div class="pillar-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div class="pillar-name">Focused</div>
+      <div class="pillar-desc">Only the tools you actually need</div>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </div>
+      <div class="pillar-name">Safe</div>
+      <div class="pillar-desc">Student-first, privacy-focused</div>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      </div>
+      <div class="pillar-name">Free</div>
+      <div class="pillar-desc">Always free for students</div>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <div class="pillar-name">Fast</div>
+      <div class="pillar-desc">No install, works instantly</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER SECTION -->
+<section class="teacher-teaser" id="teacher">
+  <div class="teacher-teaser-inner">
+    <div class="teacher-teaser-copy">
+      <div class="teacher-label">For Educators</div>
+      <div class="teacher-coming-pill">
+        <span class="pill-dot"></span>
+        Launching 2026 — Built from the ground up
+      </div>
+      <h2>StudyNest for <em>Teachers</em> is coming. And it will be 10x better.</h2>
+      <p>
+        The current teacher version was just a starting point. We are rebuilding it entirely — with a professional-grade dashboard designed around how educators actually work: planning, assessing, communicating, and tracking every student.
+      </p>
+      <div class="teacher-btns">
+        <a href="https://studynest-teacher.talonj224.workers.dev/" class="teacher-btn-main">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview Current Version
+        </a>
+        <a href="#" class="teacher-btn-ghost">Coming Soon</a>
+      </div>
+    </div>
+
+    <div class="teacher-features">
+      <div class="t-feat">
+        <div class="t-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="t-feat-name">Lesson Planner</div>
+        <div class="t-feat-desc">Build and schedule full unit plans with state standards alignment</div>
+        <span class="t-feat-tag">New</span>
+      </div>
+      <div class="t-feat">
+        <div class="t-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="t-feat-name">Grade Book</div>
+        <div class="t-feat-desc">Full class grade management with automatic GPA and trend tracking</div>
+        <span class="t-feat-tag">New</span>
+      </div>
+      <div class="t-feat">
+        <div class="t-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="t-feat-name">Parent Communication</div>
+        <div class="t-feat-desc">Built-in messaging, progress reports, and automated alerts</div>
+        <span class="t-feat-tag">New</span>
+      </div>
+      <div class="t-feat">
+        <div class="t-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="t-feat-name">Assessment Builder</div>
+        <div class="t-feat-desc">Create quizzes, rubrics, and auto-graded assignments in minutes</div>
+        <span class="t-feat-tag">New</span>
+      </div>
+      <div class="t-feat">
+        <div class="t-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="t-feat-name">Class Dashboard</div>
+        <div class="t-feat-desc">See every student's progress, attendance, and engagement at a glance</div>
+        <span class="t-feat-tag">New</span>
+      </div>
+      <div class="t-feat">
+        <div class="t-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M2 12h2M20 12h2"/></svg>
+        </div>
+        <div class="t-feat-name">AI Planning Assistant</div>
+        <div class="t-feat-desc">Generate lesson ideas, differentiated activities, and IEP-aligned content</div>
+        <span class="t-feat-tag">New</span>
+      </div>
+      <div class="t-feat" style="grid-column: span 2;">
+        <div class="t-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="t-feat-name">District Integration</div>
+        <div class="t-feat-desc">Connects directly to your district's Clever roster, SIS, and SSO apps — zero manual setup required. Every class, every student, automatically synced.</div>
+        <span class="t-feat-tag" style="background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.25);color:#34d399;">Priority Feature</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2 class="cta-title reveal">Ready to StudyNest?</h2>
+  <p class="cta-sub reveal">Join students leveling up their school game. Free. Fast. No login needed.</p>
+  <a href="https://studynest.talonj224.workers.dev/" class="btn-primary reveal">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5,3 19,12 5,21"/></svg>
+    Open StudyNest Now
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+      <rect width="64" height="64" rx="14" fill="#08001a"/>
+      <ellipse cx="32" cy="42" rx="18" ry="18" fill="#0d2e4a"/>
+      <ellipse cx="32" cy="27" rx="17" ry="15" fill="#0d2e4a"/>
+      <circle cx="23" cy="27" r="8.5" fill="#041a2e" stroke="#89cff0" stroke-width="2.5"/>
+      <circle cx="41" cy="27" r="8.5" fill="#041a2e" stroke="#34d399" stroke-width="2.5"/>
+      <circle cx="23" cy="27" r="5" fill="#89cff0"/>
+      <circle cx="41" cy="27" r="5" fill="#34d399"/>
+      <path d="M29 34 L32 39 L35 34Z" fill="#f59e0b"/>
+    </svg>
+    StudyNest
+  </div>
+  <div style="margin-bottom:10px;">
+    <a href="#features">Features</a> &middot; <a href="#apps">Tools</a> &middot; <a href="#reviews">Reviews</a> &middot; <a href="https://studynest-teacher.talonj224.workers.dev/">For Teachers</a> &middot; <a href="https://studynest.talonj224.workers.dev/">Student App</a>
+  </div>
+  &copy; 2026 StudyNest. Built for students.
+</footer>
+
+<!-- ACCESSIBILITY TOOLBAR — Inspired by AudioEye (audioeye.com) -->
+<button class="a11y-trigger" id="a11yTrigger" aria-label="Open accessibility tools" aria-expanded="false" aria-controls="a11yPanel">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="4" r="1.5" fill="currentColor"/><path d="M9 9h6M12 9v11M9 20l3-5 3 5"/><path d="M7 13l5-4 5 4"/></svg>
+  <span class="a11y-trigger-label">Access</span>
+</button>
+
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Accessibility tools" aria-modal="false">
+  <div class="a11y-panel-header">
+    <div>
+      <div class="a11y-panel-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="4" r="1.5" fill="currentColor"/><path d="M9 9h6M12 9v11M9 20l3-5 3 5"/><path d="M7 13l5-4 5 4"/></svg>
+        Accessibility Tools
+      </div>
+      <div class="a11y-panel-credit">Idea inspired by <a href="https://www.audioeye.com/" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.75);text-decoration:underline;">AudioEye</a></div>
+    </div>
+    <button class="a11y-close" id="a11yClose" aria-label="Close accessibility tools">&times;</button>
+  </div>
+
+  <div class="a11y-tabs" role="tablist">
+    <button class="a11y-tab active" role="tab" aria-selected="true" aria-controls="tab-personalize" id="btn-personalize" onclick="switchTab('personalize')">⚙️ Personalize</button>
+    <button class="a11y-tab" role="tab" aria-selected="false" aria-controls="tab-theme" id="btn-theme" onclick="switchTab('theme')">🎨 Theme</button>
+    <button class="a11y-tab" role="tab" aria-selected="false" aria-controls="tab-report" id="btn-report" onclick="switchTab('report')">🚩 Report</button>
+  </div>
+
+  <!-- PERSONALIZATION TAB -->
+  <div class="a11y-tab-content active" id="tab-personalize" role="tabpanel" aria-labelledby="btn-personalize">
+
+    <!-- Text Size -->
+    <div class="a11y-tool">
+      <div class="a11y-tool-info">
+        <div class="a11y-tool-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><text x="3" y="18" font-size="14" fill="#7c3aed" stroke="none" font-family="serif">A</text><text x="13" y="20" font-size="10" fill="#7c3aed" stroke="none" font-family="serif">A</text></svg>
+        </div>
+        <div>
+          <div class="a11y-tool-name">Text Size</div>
+          <div class="a11y-tool-desc">Adjust font size to your comfort</div>
+        </div>
+      </div>
+      <div class="a11y-stepper">
+        <button class="a11y-step-btn" onclick="adjustText(-1)" aria-label="Decrease text size">−</button>
+        <span class="a11y-step-val" id="textSizeVal">100%</span>
+        <button class="a11y-step-btn" onclick="adjustText(1)" aria-label="Increase text size">+</button>
+      </div>
+    </div>
+
+    <!-- High Contrast -->
+    <div class="a11y-tool">
+      <div class="a11y-tool-info">
+        <div class="a11y-tool-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" stroke="#7c3aed"/><path d="M12 3a9 9 0 010 18" fill="#7c3aed" stroke="none"/></svg>
+        </div>
+        <div>
+          <div class="a11y-tool-name">High Contrast</div>
+          <div class="a11y-tool-desc">Boost color contrast for readability</div>
+        </div>
+      </div>
+      <label class="a11y-toggle" aria-label="Toggle high contrast">
+        <input type="checkbox" id="toggleContrast" onchange="applyToggle('high-contrast',this.checked)">
+        <span class="a11y-toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Invert Colors -->
+    <div class="a11y-tool">
+      <div class="a11y-tool-info">
+        <div class="a11y-tool-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M12 3a9 9 0 100 18A9 9 0 0012 3z"/><path d="M12 3a9 9 0 010 18" fill="#7c3aed" stroke="none"/></svg>
+        </div>
+        <div>
+          <div class="a11y-tool-name">Dark / Inverted</div>
+          <div class="a11y-tool-desc">Invert all colors on the page</div>
+        </div>
+      </div>
+      <label class="a11y-toggle" aria-label="Toggle inverted colors">
+        <input type="checkbox" id="toggleInvert" onchange="applyToggle('invert',this.checked)">
+        <span class="a11y-toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Dyslexia Font -->
+    <div class="a11y-tool">
+      <div class="a11y-tool-info">
+        <div class="a11y-tool-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M4 6h16M4 10h10M4 14h12M4 18h8"/></svg>
+        </div>
+        <div>
+          <div class="a11y-tool-name">Dyslexia Font</div>
+          <div class="a11y-tool-desc">Switch to a dyslexia-friendly font</div>
+        </div>
+      </div>
+      <label class="a11y-toggle" aria-label="Toggle dyslexia-friendly font">
+        <input type="checkbox" id="toggleDyslexia" onchange="applyToggle('dyslexia',this.checked)">
+        <span class="a11y-toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Pause Animations -->
+    <div class="a11y-tool">
+      <div class="a11y-tool-info">
+        <div class="a11y-tool-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </div>
+        <div>
+          <div class="a11y-tool-name">Pause Animations</div>
+          <div class="a11y-tool-desc">Stop all motion on the page</div>
+        </div>
+      </div>
+      <label class="a11y-toggle" aria-label="Toggle pause animations">
+        <input type="checkbox" id="toggleAnim" onchange="applyToggle('no-anim',this.checked)">
+        <span class="a11y-toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Highlight Links -->
+    <div class="a11y-tool">
+      <div class="a11y-tool-info">
+        <div class="a11y-tool-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        </div>
+        <div>
+          <div class="a11y-tool-name">Highlight Links</div>
+          <div class="a11y-tool-desc">Make all links bold and underlined</div>
+        </div>
+      </div>
+      <label class="a11y-toggle" aria-label="Toggle highlight links">
+        <input type="checkbox" id="toggleLinks" onchange="applyToggle('links',this.checked)">
+        <span class="a11y-toggle-slider"></span>
+      </label>
+    </div>
+
+    <button class="a11y-reset" onclick="resetAll()">↺ Reset all accessibility settings</button>
+  </div>
+
+  <!-- THEME TAB -->
+  <div class="a11y-tab-content" id="tab-theme" role="tabpanel" aria-labelledby="btn-theme">
+    <div style="padding: 14px 18px 4px; font-size:0.74rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em;">Pick a color theme</div>
+    <div class="theme-grid" id="themeGrid">
+
+      <button class="theme-swatch selected" data-theme="default" onclick="applyTheme('default')" style="background:linear-gradient(135deg,#f8f4ff,#e9d5ff);" aria-label="Default purple theme">
+        <span class="theme-check">✓</span>
+        <div class="theme-swatch-dots">
+          <div class="theme-swatch-dot" style="background:#7c3aed"></div>
+          <div class="theme-swatch-dot" style="background:#10b981"></div>
+          <div class="theme-swatch-dot" style="background:#f59e0b"></div>
+        </div>
+        <div class="theme-swatch-name" style="color:#4c1d95">Default</div>
+      </button>
+
+      <button class="theme-swatch" data-theme="ocean" onclick="applyTheme('ocean')" style="background:linear-gradient(135deg,#f0f9ff,#bae6fd);" aria-label="Ocean blue theme">
+        <span class="theme-check">✓</span>
+        <div class="theme-swatch-dots">
+          <div class="theme-swatch-dot" style="background:#0284c7"></div>
+          <div class="theme-swatch-dot" style="background:#06b6d4"></div>
+          <div class="theme-swatch-dot" style="background:#f59e0b"></div>
+        </div>
+        <div class="theme-swatch-name" style="color:#075985">Ocean</div>
+      </button>
+
+      <button class="theme-swatch" data-theme="forest" onclick="applyTheme('forest')" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0);" aria-label="Forest green theme">
+        <span class="theme-check">✓</span>
+        <div class="theme-swatch-dots">
+          <div class="theme-swatch-dot" style="background:#16a34a"></div>
+          <div class="theme-swatch-dot" style="background:#65a30d"></div>
+          <div class="theme-swatch-dot" style="background:#ca8a04"></div>
+        </div>
+        <div class="theme-swatch-name" style="color:#14532d">Forest</div>
+      </button>
+
+      <button class="theme-swatch" data-theme="sunset" onclick="applyTheme('sunset')" style="background:linear-gradient(135deg,#fff7ed,#fed7aa);" aria-label="Sunset orange theme">
+        <span class="theme-check">✓</span>
+        <div class="theme-swatch-dots">
+          <div class="theme-swatch-dot" style="background:#ea580c"></div>
+          <div class="theme-swatch-dot" style="background:#f59e0b"></div>
+          <div class="theme-swatch-dot" style="background:#ef4444"></div>
+        </div>
+        <div class="theme-swatch-name" style="color:#9a3412">Sunset</div>
+      </button>
+
+      <button class="theme-swatch" data-theme="rose" onclick="applyTheme('rose')" style="background:linear-gradient(135deg,#fff1f2,#fecdd3);" aria-label="Rose pink theme">
+        <span class="theme-check">✓</span>
+        <div class="theme-swatch-dots">
+          <div class="theme-swatch-dot" style="background:#e11d48"></div>
+          <div class="theme-swatch-dot" style="background:#f43f5e"></div>
+          <div class="theme-swatch-dot" style="background:#a855f7"></div>
+        </div>
+        <div class="theme-swatch-name" style="color:#881337">Rose</div>
+      </button>
+
+      <button class="theme-swatch" data-theme="midnight" onclick="applyTheme('midnight')" style="background:linear-gradient(135deg,#1e1b4b,#312e81);" aria-label="Midnight dark theme">
+        <span class="theme-check" style="color:white;">✓</span>
+        <div class="theme-swatch-dots">
+          <div class="theme-swatch-dot" style="background:#818cf8"></div>
+          <div class="theme-swatch-dot" style="background:#34d399"></div>
+          <div class="theme-swatch-dot" style="background:#fbbf24"></div>
+        </div>
+        <div class="theme-swatch-name" style="color:rgba(255,255,255,0.75)">Midnight</div>
+      </button>
+
+      <button class="theme-swatch" data-theme="candy" onclick="applyTheme('candy')" style="background:linear-gradient(135deg,#fdf4ff,#f5d0fe);" aria-label="Candy pink theme">
+        <span class="theme-check">✓</span>
+        <div class="theme-swatch-dots">
+          <div class="theme-swatch-dot" style="background:#c026d3"></div>
+          <div class="theme-swatch-dot" style="background:#db2777"></div>
+          <div class="theme-swatch-dot" style="background:#f59e0b"></div>
+        </div>
+        <div class="theme-swatch-name" style="color:#86198f">Candy</div>
+      </button>
+
+      <button class="theme-swatch" data-theme="slate" onclick="applyTheme('slate')" style="background:linear-gradient(135deg,#f8fafc,#e2e8f0);" aria-label="Slate neutral theme">
+        <span class="theme-check">✓</span>
+        <div class="theme-swatch-dots">
+          <div class="theme-swatch-dot" style="background:#475569"></div>
+          <div class="theme-swatch-dot" style="background:#0ea5e9"></div>
+          <div class="theme-swatch-dot" style="background:#f59e0b"></div>
+        </div>
+        <div class="theme-swatch-name" style="color:#334155">Slate</div>
+      </button>
+
+    </div>
+    <div style="padding: 0 18px 16px; font-size:0.72rem; color:var(--muted); font-weight:600; text-align:center;">Theme changes the site's accent colors</div>
+  </div>
+
+  <!-- REPORT ISSUE TAB -->
+  <div class="a11y-tab-content" id="tab-report" role="tabpanel" aria-labelledby="btn-report">
+    <div id="reportForm">
+      <p class="a11y-report-intro">Found something that's hard to use or read? Let us know — we'll fix it.</p>
+      <div class="a11y-field">
+        <label for="reportType">Issue type</label>
+        <select id="reportType">
+          <option value="">Select an issue type...</option>
+          <option>Can't read the text</option>
+          <option>Images missing descriptions</option>
+          <option>Keyboard navigation broken</option>
+          <option>Video missing captions</option>
+          <option>Form is hard to use</option>
+          <option>Colors are hard to distinguish</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="a11y-field">
+        <label for="reportPage">Page or section</label>
+        <input type="text" id="reportPage" placeholder="e.g. Math Tools, Homepage hero...">
+      </div>
+      <div class="a11y-field">
+        <label for="reportDesc">Describe the issue</label>
+        <textarea id="reportDesc" rows="3" placeholder="What happened? What did you expect?"></textarea>
+      </div>
+      <div class="a11y-field">
+        <label for="reportEmail">Your email (optional)</label>
+        <input type="email" id="reportEmail" placeholder="so we can follow up with you">
+      </div>
+      <button class="a11y-submit" onclick="submitReport()">Send Report</button>
+    </div>
+    <div class="a11y-success" id="reportSuccess">
+      <div class="a11y-success-icon">✅</div>
+      <div class="a11y-success-msg">Thanks! We got your report.</div>
+      <div class="a11y-success-sub">We'll review it and work to fix it as soon as possible.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Stagger cards
+document.querySelectorAll('.features-grid .feature-card').forEach((c,i) => {
+  c.style.transitionDelay = (i * 0.065) + 's';
+});
+document.querySelectorAll('.apps-grid .app-tile').forEach((t,i) => {
+  t.style.transitionDelay = (i * 0.045) + 's';
+});
+document.querySelectorAll('.reviews-grid .review-card').forEach((c,i) => {
+  c.style.transitionDelay = (i * 0.08) + 's';
+});
+
+// ── ACCESSIBILITY TOOLBAR ──
+const panel = document.getElementById('a11yPanel');
+const trigger = document.getElementById('a11yTrigger');
+
+trigger.addEventListener('click', () => {
+  const isOpen = panel.classList.toggle('open');
+  trigger.setAttribute('aria-expanded', isOpen);
+  if (isOpen) document.getElementById('a11yClose').focus();
+});
+document.getElementById('a11yClose').addEventListener('click', () => {
+  panel.classList.remove('open');
+  trigger.setAttribute('aria-expanded', false);
+  trigger.focus();
+});
+
+// Close on outside click
+document.addEventListener('click', e => {
+  if (!panel.contains(e.target) && !trigger.contains(e.target)) {
+    panel.classList.remove('open');
+    trigger.setAttribute('aria-expanded', false);
+  }
+});
+
+// Tabs
+function switchTab(name) {
+  document.querySelectorAll('.a11y-tab').forEach(t => {
+    t.classList.toggle('active', t.id === 'btn-' + name);
+    t.setAttribute('aria-selected', t.id === 'btn-' + name);
+  });
+  document.querySelectorAll('.a11y-tab-content').forEach(c => {
+    c.classList.toggle('active', c.id === 'tab-' + name);
+  });
+}
+
+// Text size
+let textLevel = 0; // -2 to +3
+const sizes = [75, 87, 100, 112, 125, 140];
+const sizeLabels = ['75%','87%','100%','112%','125%','140%'];
+function adjustText(dir) {
+  textLevel = Math.max(0, Math.min(5, textLevel + dir + (textLevel === 0 && dir === -1 ? 0 : 0)));
+  textLevel = Math.max(0, Math.min(5, (textLevel === 2 ? 2 : textLevel) + dir));
+  if(dir === 1 && textLevel < 5) textLevel++;
+  else if(dir === -1 && textLevel > 0) textLevel--;
+  document.documentElement.style.fontSize = sizes[textLevel] + '%';
+  document.getElementById('textSizeVal').textContent = sizeLabels[textLevel];
+}
+// reset textLevel tracking properly
+textLevel = 2; // start at 100%
+document.getElementById('textSizeVal').textContent = '100%';
+// Rewrite cleaner:
+(function(){
+  let lvl = 2;
+  const s = [75,87,100,112,125,140];
+  const l = ['75%','87%','100%','112%','125%','140%'];
+  window.adjustText = function(dir){
+    lvl = Math.max(0, Math.min(5, lvl + dir));
+    document.documentElement.style.fontSize = s[lvl] + '%';
+    document.getElementById('textSizeVal').textContent = l[lvl];
+  };
+  window._resetTextSize = function(){ lvl = 2; document.documentElement.style.fontSize = ''; document.getElementById('textSizeVal').textContent = '100%'; };
+})();
+
+// Toggle switches
+function applyToggle(cls, on) {
+  // Mutually exclusive: contrast & invert
+  if (cls === 'high-contrast' && on) { document.getElementById('toggleInvert').checked = false; document.body.classList.remove('a11y-invert'); }
+  if (cls === 'invert' && on) { document.getElementById('toggleContrast').checked = false; document.body.classList.remove('a11y-high-contrast'); }
+  document.body.classList.toggle('a11y-' + cls, on);
+}
+
+// Reset all
+function resetAll() {
+  ['high-contrast','invert','dyslexia','no-anim','links'].forEach(c => document.body.classList.remove('a11y-' + c));
+  document.querySelectorAll('.a11y-toggle input').forEach(i => i.checked = false);
+  _resetTextSize();
+}
+
+// Report form
+function submitReport() {
+  const type = document.getElementById('reportType').value;
+  const desc = document.getElementById('reportDesc').value.trim();
+  if (!type || !desc) { alert('Please select an issue type and describe the problem.'); return; }
+  document.getElementById('reportForm').style.display = 'none';
+  document.getElementById('reportSuccess').style.display = 'block';
+}
+
+// ── THEME CHANGER ──
+const themes = {
+  default: {
+    '--purple':      '#7c3aed',
+    '--purple-lt':   '#a855f7',
+    '--purple-pale': '#f3e8ff',
+    '--emerald':     '#10b981',
+    '--emerald-lt':  '#d1fae5',
+    '--amber':       '#f59e0b',
+    '--rose':        '#f43f5e',
+    '--sky':         '#0ea5e9',
+    '--ink':         '#1a0533',
+    '--muted':       '#6b7280',
+    '--bg':          '#f8f4ff',
+    '--border':      '#e9d5ff',
+    '--navy':        '#08001a',
+    '--navy2':       '#13002e',
+    '--sh':          '0 4px 24px rgba(109,40,217,0.11)',
+    '--sh-lg':       '0 12px 48px rgba(109,40,217,0.18)',
+  },
+  ocean: {
+    '--purple':      '#0284c7',
+    '--purple-lt':   '#0ea5e9',
+    '--purple-pale': '#e0f2fe',
+    '--emerald':     '#06b6d4',
+    '--emerald-lt':  '#cffafe',
+    '--amber':       '#f59e0b',
+    '--rose':        '#f43f5e',
+    '--sky':         '#0284c7',
+    '--ink':         '#0c2340',
+    '--muted':       '#64748b',
+    '--bg':          '#f0f9ff',
+    '--border':      '#bae6fd',
+    '--navy':        '#082040',
+    '--navy2':       '#0c2a50',
+    '--sh':          '0 4px 24px rgba(2,132,199,0.13)',
+    '--sh-lg':       '0 12px 48px rgba(2,132,199,0.2)',
+  },
+  forest: {
+    '--purple':      '#16a34a',
+    '--purple-lt':   '#22c55e',
+    '--purple-pale': '#dcfce7',
+    '--emerald':     '#65a30d',
+    '--emerald-lt':  '#d9f99d',
+    '--amber':       '#ca8a04',
+    '--rose':        '#ef4444',
+    '--sky':         '#0ea5e9',
+    '--ink':         '#052e16',
+    '--muted':       '#4b7055',
+    '--bg':          '#f0fdf4',
+    '--border':      '#bbf7d0',
+    '--navy':        '#052e16',
+    '--navy2':       '#14532d',
+    '--sh':          '0 4px 24px rgba(22,163,74,0.12)',
+    '--sh-lg':       '0 12px 48px rgba(22,163,74,0.2)',
+  },
+  sunset: {
+    '--purple':      '#ea580c',
+    '--purple-lt':   '#f97316',
+    '--purple-pale': '#ffedd5',
+    '--emerald':     '#f59e0b',
+    '--emerald-lt':  '#fef3c7',
+    '--amber':       '#ef4444',
+    '--rose':        '#e11d48',
+    '--sky':         '#ea580c',
+    '--ink':         '#431407',
+    '--muted':       '#78450a',
+    '--bg':          '#fff7ed',
+    '--border':      '#fed7aa',
+    '--navy':        '#431407',
+    '--navy2':       '#7c2d12',
+    '--sh':          '0 4px 24px rgba(234,88,12,0.13)',
+    '--sh-lg':       '0 12px 48px rgba(234,88,12,0.2)',
+  },
+  rose: {
+    '--purple':      '#e11d48',
+    '--purple-lt':   '#f43f5e',
+    '--purple-pale': '#ffe4e6',
+    '--emerald':     '#db2777',
+    '--emerald-lt':  '#fce7f3',
+    '--amber':       '#f59e0b',
+    '--rose':        '#9f1239',
+    '--sky':         '#a855f7',
+    '--ink':         '#4c0519',
+    '--muted':       '#9f4468',
+    '--bg':          '#fff1f2',
+    '--border':      '#fecdd3',
+    '--navy':        '#4c0519',
+    '--navy2':       '#881337',
+    '--sh':          '0 4px 24px rgba(225,29,72,0.13)',
+    '--sh-lg':       '0 12px 48px rgba(225,29,72,0.2)',
+  },
+  midnight: {
+    '--purple':      '#818cf8',
+    '--purple-lt':   '#a5b4fc',
+    '--purple-pale': '#1e1b4b',
+    '--emerald':     '#34d399',
+    '--emerald-lt':  '#064e3b',
+    '--amber':       '#fbbf24',
+    '--rose':        '#f472b6',
+    '--sky':         '#60a5fa',
+    '--ink':         '#e0e7ff',
+    '--muted':       '#94a3b8',
+    '--bg':          '#0f0a1e',
+    '--border':      '#312e81',
+    '--navy':        '#020617',
+    '--navy2':       '#0f0a1e',
+    '--sh':          '0 4px 24px rgba(129,140,248,0.2)',
+    '--sh-lg':       '0 12px 48px rgba(129,140,248,0.3)',
+  },
+  candy: {
+    '--purple':      '#c026d3',
+    '--purple-lt':   '#d946ef',
+    '--purple-pale': '#fdf4ff',
+    '--emerald':     '#db2777',
+    '--emerald-lt':  '#fce7f3',
+    '--amber':       '#f59e0b',
+    '--rose':        '#e11d48',
+    '--sky':         '#c026d3',
+    '--ink':         '#4a044e',
+    '--muted':       '#a21caf',
+    '--bg':          '#fdf4ff',
+    '--border':      '#f5d0fe',
+    '--navy':        '#3b0764',
+    '--navy2':       '#4a044e',
+    '--sh':          '0 4px 24px rgba(192,38,211,0.13)',
+    '--sh-lg':       '0 12px 48px rgba(192,38,211,0.2)',
+  },
+  slate: {
+    '--purple':      '#475569',
+    '--purple-lt':   '#64748b',
+    '--purple-pale': '#f1f5f9',
+    '--emerald':     '#0ea5e9',
+    '--emerald-lt':  '#e0f2fe',
+    '--amber':       '#f59e0b',
+    '--rose':        '#f43f5e',
+    '--sky':         '#0ea5e9',
+    '--ink':         '#0f172a',
+    '--muted':       '#64748b',
+    '--bg':          '#f8fafc',
+    '--border':      '#e2e8f0',
+    '--navy':        '#0f172a',
+    '--navy2':       '#1e293b',
+    '--sh':          '0 4px 24px rgba(71,85,105,0.11)',
+    '--sh-lg':       '0 12px 48px rgba(71,85,105,0.18)',
+  },
+};
+
+function applyTheme(name) {
+  const t = themes[name];
+  if (!t) return;
+  const root = document.documentElement;
+  Object.entries(t).forEach(([k,v]) => root.style.setProperty(k, v));
+  // Update selected state
+  document.querySelectorAll('.theme-swatch').forEach(s => {
+    s.classList.toggle('selected', s.dataset.theme === name);
+  });
+  // Persist
+  try { localStorage.setItem('sn-theme', name); } catch(e){}
+}
+
+// Load saved theme
+try {
+  const saved = localStorage.getItem('sn-theme');
+  if (saved && themes[saved]) applyTheme(saved);
+} catch(e){}
+
+</script>
+</body>
+</html>
